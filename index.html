@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz – Bạn hiểu Anh Khánh đến đâu?</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#202536;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px 50px}
+main{max-width:720px;margin:auto}
+header,.question,.result{background:white;border:1px solid #e6e9f1;border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:0 5px 18px #24304a0b}
+header{text-align:center;background:linear-gradient(135deg,#fff7df,#fff)}
+h1{font-size:clamp(24px,5vw,34px);margin:8px 0;color:#252b40}
+h2{font-size:18px;margin:0 0 14px}.sub{color:#667085;line-height:1.5}
+.prize{display:inline-block;background:#e9f9ef;color:#13783b;padding:10px 16px;border-radius:999px;font-weight:800;margin:8px}
+.question p{font-weight:750;margin:0 0 12px}
+.option{display:flex;gap:10px;align-items:center;padding:11px 12px;margin:7px 0;border:1px solid #e4e7ee;border-radius:12px;cursor:pointer}
+.option:has(input:checked){border-color:#5b8def;background:#f1f6ff}
+input{accent-color:#356fe5;width:18px;height:18px}
+button{border:0;border-radius:13px;background:#2868df;color:white;font-size:16px;font-weight:750;padding:14px 18px;width:100%;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}.progress{height:8px;background:#e8ebf2;border-radius:9px;overflow:hidden;margin:10px 0 18px}
+#bar{height:100%;width:0;background:#20a35a;transition:width .2s}
+.result{text-align:center;display:none}.score{font-size:48px;font-weight:850;color:#168044}
+small{color:#667085}.result h2{font-size:25px}
+</style>
+</head>
+<body><main>
+<header>
+<div style="font-size:42px">🐮🤣</div>
+<h1>QUIZ: BẠN HIỂU ANH KHÁNH ĐẾN ĐÂU?</h1>
+<h2>Chào mấy bò!</h2>
+<p class="sub">Có 10 câu hỏi. Hãy xem ai là người hiểu Anh Khánh nhất nhé!</p>
+<div class="prize">🏆 Đúng từ 9/10 câu = 20.000đ</div>
+</header>
+<div class="sub" style="display:flex;justify-content:space-between"><b>Tiến độ</b><span id="count">0/10</span></div>
+<div class="progress"><div id="bar"></div></div>
+<form id="quiz">
+<section class="question"><p>1. Anh Khánh thích động vật nào nhất?</p>
+<label class="option"><input type="radio" name="q1" value="A"> A. Mèo</label>
+<label class="option"><input type="radio" name="q1" value="B"> B. Chó</label>
+<label class="option"><input type="radio" name="q1" value="C"> C. Em Huân~</label>
+<label class="option"><input type="radio" name="q1" value="D"> D. Cả 3</label></section>
+<section class="question"><p>2. Anh Khánh tiêu nhiều tiền nhất là lần nào?</p>
+<label class="option"><input type="radio" name="q2" value="A"> A. Mua PC</label>
+<label class="option"><input type="radio" name="q2" value="B"> B. Đi ăn</label>
+<label class="option"><input type="radio" name="q2" value="C"> C. Không tiêu</label>
+<label class="option"><input type="radio" name="q2" value="D"> D. Game</label></section>
+<section class="question"><p>3. Anh Khánh thích gì nhất?</p>
+<label class="option"><input type="radio" name="q3" value="A"> A. RTX 5090</label>
+<label class="option"><input type="radio" name="q3" value="B"> B. BMW M4</label>
+<label class="option"><input type="radio" name="q3" value="C"> C. Mèo</label>
+<label class="option"><input type="radio" name="q3" value="D"> D. Cả 3</label></section>
+<section class="question"><p>4. Cấp 2 Anh Khánh có cho bạn tiền không?</p><small>Chọn cả hai đáp án.</small>
+<label class="option"><input type="checkbox" name="q4" value="A"> A. Có</label>
+<label class="option"><input type="checkbox" name="q4" value="B"> B. Không</label></section>
+<section class="question"><p>5. Ước mơ Anh Khánh là gì?</p>
+<label class="option"><input type="radio" name="q5" value="A"> A. Mua BMW</label>
+<label class="option"><input type="radio" name="q5" value="B"> B. Nuôi đàn mèo</label></section>
+<section class="question"><p>6. Anh Khánh thích ăn gì nhất?</p>
+<label class="option"><input type="radio" name="q6" value="A"> A. Bánh mì</label>
+<label class="option"><input type="radio" name="q6" value="B"> B. Gì cũng ăn</label>
+<label class="option"><input type="radio" name="q6" value="C"> C. Chuối</label>
+<label class="option"><input type="radio" name="q6" value="D"> D. Kem</label></section>
+<section class="question"><p>7. Anh Khánh có anh em không?</p>
+<label class="option"><input type="radio" name="q7" value="A"> A. Có</label>
+<label class="option"><input type="radio" name="q7" value="B"> B. Không</label></section>
+<section class="question"><p>8. Anh em Anh Khánh là ai?</p>
+<label class="option"><input type="radio" name="q8" value="A"> A. Huân</label>
+<label class="option"><input type="radio" name="q8" value="B"> B. Tâm</label>
+<label class="option"><input type="radio" name="q8" value="C"> C. Chiến Huề</label>
+<label class="option"><input type="radio" name="q8" value="D"> D. Cả 3</label></section>
+<section class="question"><p>9. Sau Tết bạn muốn Anh cho tiền lì xì bao nhiêu?</p>
+<label class="option"><input type="radio" name="q9" value="A"> A. 50k</label>
+<label class="option"><input type="radio" name="q9" value="B"> B. 100k</label>
+<label class="option"><input type="radio" name="q9" value="C"> C. 20k</label>
+<label class="option"><input type="radio" name="q9" value="D"> D. 10k</label></section>
+<section class="question"><p>10. Anh Khánh thích chơi game gì nhất?</p>
+<label class="option"><input type="radio" name="q10" value="A"> A. Minecraft</label>
+<label class="option"><input type="radio" name="q10" value="B"> B. Roblox</label>
+<label class="option"><input type="radio" name="q10" value="C"> C. Free Fire</label>
+<label class="option"><input type="radio" name="q10" value="D"> D. Genshin Impact</label></section>
+<button type="submit" id="submit" disabled>NỘP BÀI – XEM KẾT QUẢ 🏆</button>
+</form>
+<section class="result" id="result" aria-live="polite"></section>
+</main>
+<script>
+const form=document.getElementById('quiz'), submit=document.getElementById('submit');
+function answered(){
+ let n=0;
+ for(let i=1;i<=10;i++){
+  if(i===4){if([...form.querySelectorAll('[name=q4]:checked')].length===2)n++}
+  else if(form.querySelector(`[name=q${i}]:checked`))n++;
+ }
+ document.getElementById('count').textContent=n+'/10';
+ document.getElementById('bar').style.width=(n*10)+'%';
+ submit.disabled=n!==10;
+}
+form.addEventListener('change',answered);
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const key={1:'A',2:'A',3:'D',5:'A',6:'B',7:'A',8:'D',9:'A',10:'A'};
+ let correct=0;
+ for(let i=1;i<=10;i++){
+  if(i===4){
+   const vals=[...form.querySelectorAll('[name=q4]:checked')].map(x=>x.value).sort().join(',');
+   if(vals==='A,B')correct++;
+  }else if(form.querySelector(`[name=q${i}]:checked`)?.value===key[i])correct++;
+ }
+ const result=document.getElementById('result');
+ result.style.display='block';
+ result.innerHTML=`<h2>🏆 KẾT QUẢ CỦA BẠN</h2><div class="score">${correct}/10</div><p><b>Số câu đúng:</b> ${correct}/10</p><p><b>Số câu sai:</b> ${10-correct}/10</p>${correct>=9?'<h2 style="color:#168044">🎉 CHÚC MỪNG! BẠN ĐẠT THƯỞNG 20.000Đ 💸</h2>':'<h2>Chưa đạt thưởng rồi! 🤣</h2><p>Cần đúng ít nhất 9/10 câu để nhận 20.000đ nhé.</p>'}<button type="button" id="again">LÀM LẠI BÀI</button>`;
+ result.scrollIntoView({behavior:'smooth'});
+ document.getElementById('again').addEventListener('click',()=>{form.reset();result.style.display='none';answered();window.scrollTo({top:0,behavior:'smooth'})});
+});
+</script>
+</body></html>
